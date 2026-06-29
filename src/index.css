@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 15% -10%, #0ea5e920 0%, transparent 52%),
+      radial-gradient(circle at 84% 0%, #10b9811f 0%, transparent 48%),
+      linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .control-btn {
+    @apply inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .field {
+    @apply flex min-w-[130px] flex-col gap-1 text-sm text-slate-700;
+  }
+
+  .field span {
+    @apply text-xs uppercase tracking-wide text-slate-500;
+  }
+
+  .field select,
+  .field input {
+    @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none ring-cyan-400 transition focus:ring-2;
+  }
+
+  .field-compact {
+    @apply min-w-[110px];
+  }
+
+  .chip {
+    @apply rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-xs font-semibold tracking-wide text-cyan-900 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800;
+  }
+
+  .chip-active {
+    @apply border-emerald-500 bg-emerald-100 text-emerald-900;
+  }
+
+  .cta-btn {
+    @apply rounded-xl border border-cyan-300/60 bg-gradient-to-r from-cyan-400 via-cyan-500 to-emerald-400 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-cyan-600/30 transition duration-300;
+    background-size: 200% 200%;
+    animation: cta-shift 5s ease infinite;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 12px 24px rgba(6, 182, 212, 0.28);
+  }
+
+  .cta-btn:active {
+    transform: translateY(0) scale(0.99);
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .canvas-shell {
+    @apply rounded-2xl border border-slate-200 bg-white p-3 shadow-sm shadow-slate-200;
+  }
+
+  .resize-hotspot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14px;
+    cursor: ns-resize;
+  }
+
+  .node-visiting {
+    filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.8));
+    animation: pulse-glow 0.9s ease-in-out infinite alternate;
+  }
+
+  .edge-traverse {
+    animation: edge-glow 0.7s ease-in-out infinite alternate;
+  }
+
+  .code-block {
+    @apply overflow-auto rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-800;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .token-keyword {
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  .token-string {
+    color: #0f766e;
+  }
+
+  .token-number {
+    color: #b45309;
+  }
+
+  .token-comment {
+    color: #64748b;
+    font-style: italic;
+  }
+}
+
+@keyframes pulse-glow {
+  from {
+    filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.55));
+  }
+
+  to {
+    filter: drop-shadow(0 0 12px rgba(251, 146, 60, 0.9));
+  }
+}
+
+@keyframes edge-glow {
+  from {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cta-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
