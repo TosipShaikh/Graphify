@@ -78,13 +78,9 @@ Graphify/
 │   ├── index.css
 │   └── main.jsx
 ├── .gitignore
-├── eslint.config.js
 ├── index.html
 ├── package.json
-├── postcss.config.js
 ├── README.md
-├── tailwind.config.js
-└── vite.config.js
 ```
 
 ## Notes
