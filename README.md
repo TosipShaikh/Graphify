@@ -54,13 +54,38 @@ npm run lint
 
 ## Project Structure
 
-- [src/App.jsx](src/App.jsx) - Main app shell and page switching.
-- [src/components/GraphCanvas.jsx](src/components/GraphCanvas.jsx) - Graph editor and canvas.
-- [src/components/TreeCanvas.jsx](src/components/TreeCanvas.jsx) - Binary tree editor and canvas.
-- [src/components/ControlPanel.jsx](src/components/ControlPanel.jsx) - Algorithm and playback controls.
-- [src/components/Sidebar.jsx](src/components/Sidebar.jsx) - Execution insights and timeline.
-- [src/components/CodeSnippetPage.jsx](src/components/CodeSnippetPage.jsx) - Algorithm explanations and code examples.
-- [src/lib/algorithms.js](src/lib/algorithms.js) - Step generators for traversal and shortest-path algorithms.
+```text
+Graphify/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── CodeSnippetPage.jsx
+│   │   ├── ControlPanel.jsx
+│   │   ├── GraphCanvas.jsx
+│   │   ├── Sidebar.jsx
+│   │   ├── TheoryPage.jsx
+│   │   └── TreeCanvas.jsx
+│   ├── hooks/
+│   │   └── usePlayback.js
+│   ├── lib/
+│   │   ├── algorithms.js
+│   │   ├── graphModel.js
+│   │   ├── stepState.js
+│   │   └── treeModel.js
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── postcss.config.js
+├── README.md
+├── tailwind.config.js
+└── vite.config.js
+```
 
 ## Notes
 
